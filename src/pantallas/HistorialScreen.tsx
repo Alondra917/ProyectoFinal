@@ -45,6 +45,18 @@ export default function HistorialScreen({ navigation }: Props) {
     cargar();
   }, [cargar]);
 
+  // Al volver del Detalle, se recarga sin mostrar el indicador, para que la marca
+  // "Reporte pendiente" desaparezca si se reportó desde ahí (F12, paso 6).
+  useEffect(
+    () =>
+      navigation.addListener('focus', () => {
+        obtenerHallazgos()
+          .then((hallazgos) => setEstado({ tipo: 'listo', hallazgos }))
+          .catch(() => {});
+      }),
+    [navigation],
+  );
+
   const visibles = useMemo(() => {
     if (estado.tipo !== 'listo') return [];
     return filtro === 'identificados'

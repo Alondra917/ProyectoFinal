@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -21,9 +21,18 @@ import type { Resultado } from '../servicios/Clasificador';
 import { imagenATensor } from '../servicios/ImagenATensor';
 import { obtenerFicha } from '../servicios/Fichas';
 import { guardarHallazgo } from '../servicios/Historial';
+import { decidirNivel } from '../servicios/Triaje';
+import { reporteSegunNivel } from '../servicios/Reporte';
+import { obtenerUbicacion } from '../servicios/Ubicacion';
+import type { Coordenadas } from '../servicios/Ubicacion';
+import type { EstadoModelo, PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
+import type { EstadoReporte } from '../tipos/hallazgo';
 import FichaCurada from '../componentes/FichaCurada';
 import FondoDegradado from '../componentes/FondoDegradado';
 import PrecaucionRiesgo from '../componentes/PrecaucionRiesgo';
+import PreguntasTriaje from '../componentes/PreguntasTriaje';
+import ReporteAutoridad from '../componentes/ReporteAutoridad';
+import TarjetaNivelAccion from '../componentes/TarjetaNivelAccion';
 import { colores, espacios, fuentes } from '../tema/tema';
 import {
   AVISO_ORIENTATIVO,
@@ -33,8 +42,13 @@ import {
   MENSAJE_NO_ES_HALLAZGO,
   MENSAJE_NO_IDENTIFICADO,
   PRECAUCION_GENERAL,
+  RED_SEGURIDAD,
   SUGERENCIA_FOTO,
 } from '../datos/textos';
+
+// Pista del modelo de estado (03-model.md, Versión 2). Mientras no exista modelo_estado.tflite,
+// el triaje funciona solo con las preguntas (F11, casos de error).
+const ESTADO_MODELO: EstadoModelo | null = null;
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Resultado'>;
 
@@ -94,13 +108,55 @@ export default function ResultadoScreen({ navigation, route }: Props) {
   // Si no se identificó, "Nueva foto" pasa a ser la acción principal.
   const nuevaEsPrincipal = resultado !== null && !identificado;
 
+  // ── Triaje (F11) y reporte (F12) ──
+  const conTriaje = ficha?.requiere_triaje === true;
+  const [respuestas, setRespuestas] = useState<Partial<RespuestasTriaje>>({});
+  const [reporte, setReporte] = useState<EstadoReporte>('no_aplica');
+  const [ubicacion, setUbicacion] = useState<Coordenadas | null>(null);
+  const [fechaHallazgo] = useState(() => new Date());
+
+  const decision = useMemo(
+    () => (conTriaje && ficha ? decidirNivel(ficha, ESTADO_MODELO, respuestas) : null),
+    [conTriaje, ficha, respuestas],
+  );
+
+  // La ubicación se pide en cuanto hay triaje, para que el guion del reporte ya la tenga.
+  useEffect(() => {
+    if (!conTriaje) return;
+    let cancelado = false;
+    obtenerUbicacion().then((u) => {
+      if (!cancelado) setUbicacion(u);
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [conTriaje]);
+
+  function responder<P extends PreguntaTriaje>(pregunta: P, valor: RespuestasTriaje[P]) {
+    setRespuestas((r) => ({ ...r, [pregunta]: valor }));
+  }
+
+  function alReportar(estadoReporte: 'llamada_iniciada' | 'compartido') {
+    setReporte(estadoReporte);
+  }
+
   async function guardar() {
     if (guardandoRef.current || !resultado) return;
     guardandoRef.current = true;
     setGuardando(true);
     setErrorGuardado(null);
     try {
-      await guardarHallazgo(uri, resultado);
+      const triaje =
+        decision && conTriaje
+          ? {
+              estado: ESTADO_MODELO,
+              respuestas,
+              nivel: decision.nivel,
+              // Si había que reportar y no se hizo, queda pendiente en el historial (F12, paso 6).
+              reporte: reporteSegunNivel(decision.nivel, reporte),
+            }
+          : null;
+      await guardarHallazgo(uri, resultado, triaje, ubicacion);
       navigation.replace('Historial');
     } catch (e) {
       console.error('Error al guardar:', e);
@@ -270,6 +326,30 @@ export default function ResultadoScreen({ navigation, route }: Props) {
               )}
             </View>
 
+            {/* Triaje y reporte (F11, F12): antes de la ficha, porque lo urgente es qué hacer */}
+            {decision && ficha && (
+              <>
+                <PreguntasTriaje
+                  estado={ESTADO_MODELO}
+                  respuestas={respuestas}
+                  alResponder={responder}
+                />
+                <TarjetaNivelAccion decision={decision} />
+                <ReporteAutoridad
+                  nivel={decision.nivel}
+                  datos={{
+                    nombre: ficha.nombre_visible.toLowerCase(),
+                    decision,
+                    respuestas,
+                    ubicacion,
+                    fecha: fechaHallazgo,
+                  }}
+                  reporte={reporte}
+                  alReportar={alReportar}
+                />
+              </>
+            )}
+
             {/* Ficha curada */}
             {identificado && ficha && <FichaCurada ficha={ficha} />}
 
@@ -283,6 +363,26 @@ export default function ResultadoScreen({ navigation, route }: Props) {
             {/* No identificado u "otro": precaución general (según la spec, igual en ambos casos) */}
             {!identificado && (
               <PrecaucionRiesgo nivel="precaucion" lineas={[PRECAUCION_GENERAL]} />
+            )}
+
+            {/* Red de seguridad (F11, paso 3): por si es un animal marino que el modelo no reconoce */}
+            {!identificado && (
+              <>
+                <PrecaucionRiesgo nivel="peligro" lineas={[RED_SEGURIDAD]} />
+                <ReporteAutoridad
+                  compacto
+                  nivel="observar"
+                  datos={{
+                    nombre: 'animal marino',
+                    decision: null,
+                    respuestas: {},
+                    ubicacion: null,
+                    fecha: fechaHallazgo,
+                  }}
+                  reporte={reporte}
+                  alReportar={alReportar}
+                />
+              </>
             )}
 
             <View style={styles.avisoFila}>

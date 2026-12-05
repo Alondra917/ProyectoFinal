@@ -1,4 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { ETIQUETA_REPORTE_PENDIENTE } from '../datos/textos';
 import type { Hallazgo } from '../tipos/hallazgo';
 import { esIdentificado, fechaLegible, tituloHallazgo } from '../servicios/Presentacion';
 import ImagenHallazgo from './ImagenHallazgo';
@@ -22,6 +24,12 @@ export default function FilaHallazgo({ hallazgo, alPresionar }: Props) {
             {tituloHallazgo(hallazgo)}
           </Text>
           <Text style={styles.fecha}>{fechaLegible(hallazgo.fecha)}</Text>
+          {hallazgo.reporte === 'pendiente' && (
+            <View style={styles.pendiente}>
+              <Feather name="phone-missed" size={12} color={colores.precaucionTitulo} />
+              <Text style={styles.pendienteTexto}>{ETIQUETA_REPORTE_PENDIENTE}</Text>
+            </View>
+          )}
         </View>
         <Text style={styles.flecha}>›</Text>
       </TarjetaVidrio>
@@ -43,4 +51,15 @@ const styles = StyleSheet.create({
   // 12 → 14 para legibilidad
   fecha: { fontSize: 14, color: colores.textoSecundario },
   flecha: { fontSize: 28, color: colores.textoSecundario },
+  pendiente: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+    paddingHorizontal: espacios.s,
+    paddingVertical: 2,
+    borderRadius: 999,
+    backgroundColor: colores.precaucionFondo,
+  },
+  pendienteTexto: { fontSize: 12, fontWeight: '600', color: colores.precaucionTitulo },
 });
