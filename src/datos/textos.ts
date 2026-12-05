@@ -111,3 +111,14 @@ export const ACLARACION_PISTA = 'Pista del modelo, orientativa. Tus respuestas p
 // Red de seguridad cuando no se identifica el hallazgo (F11, paso 3)
 export const RED_SEGURIDAD =
   'Si es un animal marino varado, herido o muerto, no te acerques y avisa a PROFEPA.';
+
+// ── v2: reporte (F12) ────────────────────────────────────────────
+export const TITULO_REPORTE = 'Avisar a las autoridades';
+export const ETIQUETA_GUION = 'Lee esto al llamar:';
+export const BOTON_COMPARTIR_REPORTE = 'Compartir reporte';
+export const AYUDA_SIN_UBICACION =
+  'No tenemos tu ubicación: describe el lugar (nombre de la playa o una referencia cercana).';
+export const MENSAJE_NO_SE_PUEDE_LLAMAR =
+  'Este dispositivo no puede hacer llamadas. Marca desde un teléfono:';
+export const ETIQUETA_REPORTE_PENDIENTE = 'Reporte pendiente';
+export const ETIQUETA_REPORTADO = 'Reportado';
