@@ -13,7 +13,11 @@
       "nombre": "NOAA Marine Debris Program",
       "url": null,
       "consultado": null
-    }
+    },
+    "grupo": "basura",
+    "requiere_triaje": false,
+    "riesgo_cadaver": null,
+    "autoridades": []
   },
   {
     "clase": "colilla",
@@ -29,7 +33,11 @@
       "nombre": "NOAA Marine Debris Program",
       "url": null,
       "consultado": null
-    }
+    },
+    "grupo": "basura",
+    "requiere_triaje": false,
+    "riesgo_cadaver": null,
+    "autoridades": []
   },
   {
     "clase": "erizo_morado",
@@ -45,7 +53,11 @@
       "nombre": "Pendiente: guía académica local (UABC o CICESE) o guía de pozas de marea",
       "url": null,
       "consultado": null
-    }
+    },
+    "grupo": "invertebrado",
+    "requiere_triaje": false,
+    "riesgo_cadaver": null,
+    "autoridades": []
   },
   {
     "clase": "lobo_marino",
@@ -62,9 +74,15 @@
       "nombre": "PROFEPA / CONANP",
       "url": null,
       "consultado": null
-    }
+    },
+    "grupo": "pinnipedo",
+    "requiere_triaje": true,
+    "riesgo_cadaver": "Un lobo marino muerto o enfermo puede transmitir enfermedades como la leptospirosis. No lo toques y mantén lejos a los perros. Si está vivo pero desorientado o con convulsiones, puede estar intoxicado por algas (ácido domoico) y morder.",
+    "autoridades": [
+      "profepa",
+      "emergencias_911"
+    ]
   },
-  
   {
     "clase": "cangrejo_rayado",
     "nombre_visible": "Cangrejo rayado de orilla",
@@ -80,6 +98,10 @@
       "nombre": "Pendiente: guía académica local (UABC o CICESE) o guía de pozas de marea",
       "url": null,
       "consultado": null
-    }
+    },
+    "grupo": "invertebrado",
+    "requiere_triaje": false,
+    "riesgo_cadaver": null,
+    "autoridades": []
   }
 ]

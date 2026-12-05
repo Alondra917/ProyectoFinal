@@ -1,0 +1,28 @@
+[
+  {
+    "id": "emergencias_911",
+    "nombre": "Emergencias 911",
+    "telefono": "911",
+    "telefono_visible": "911",
+    "correo": null,
+    "cuando_llamar": "Si hay personas en riesgo, el animal está vivo y en peligro, o es una ballena o un delfín varado.",
+    "fuente": {
+      "nombre": "Autoridades federales ante varamientos en Baja California (Meteored México)",
+      "url": "https://www.meteored.mx/noticias/actualidad/alerta-en-las-costas-de-baja-california-algas-toxicas-provocan-la-muerte-de-animales-marinos-como-delfines-o-ballenas.html",
+      "consultado": "2026-12-03"
+    }
+  },
+  {
+    "id": "profepa",
+    "nombre": "PROFEPA",
+    "telefono": "8007763372",
+    "telefono_visible": "800 776 3372 (800-PROFEPA)",
+    "correo": "denuncias@profepa.gob.mx",
+    "cuando_llamar": "Si encuentras un mamífero marino o una tortuga varado, herido, enredado o muerto.",
+    "fuente": {
+      "nombre": "PROFEPA, Preguntas frecuentes (gob.mx)",
+      "url": "https://www.gob.mx/profepa/articulos/preguntas-frecuentes-414662",
+      "consultado": "2026-12-03"
+    }
+  }
+]

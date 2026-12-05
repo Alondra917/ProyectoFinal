@@ -1,10 +1,12 @@
 import fichasJson from '../datos/fichas.json';
 import clases from '../../assets/modelos/clases.json';
 import type { Ficha } from '../tipos/ficha';
+import { obtenerAutoridad } from './Autoridades';
 
 const fichas = fichasJson as Ficha[];
 
 const NIVELES = ['seguro', 'precaucion', 'peligro'];
+const GRUPOS = ['basura', 'invertebrado', 'pez', 'ave', 'pinnipedo', 'cetaceo', 'tortuga'];
 
 const vacio = (v: unknown) => typeof v !== 'string' || v.trim() === '';
 
@@ -30,6 +32,22 @@ function validar(lista: Ficha[]) {
     } else if (!f.fuente.url || !f.fuente.consultado) {
       // Solo aviso: recuerda verificar antes de entregar
       console.warn(`Ficha "${f.clase}": fuente sin verificar (falta url o fecha de consulta)`);
+    }
+
+    // v2: campos del triaje (F11)
+    if (!GRUPOS.includes(f.grupo)) {
+      console.error(`Ficha "${f.clase}": grupo inválido (${f.grupo})`);
+    }
+    if (!Array.isArray(f.autoridades)) {
+      console.error(`Ficha "${f.clase}": autoridades debe ser una lista`);
+    } else {
+      for (const id of f.autoridades) {
+        if (!obtenerAutoridad(id)) console.error(`Ficha "${f.clase}": la autoridad "${id}" no existe`);
+      }
+    }
+    if (f.requiere_triaje) {
+      if (vacio(f.riesgo_cadaver)) console.error(`Ficha "${f.clase}": requiere_triaje sin riesgo_cadaver`);
+      if (!f.autoridades?.length) console.error(`Ficha "${f.clase}": requiere_triaje sin autoridades`);
     }
 
     if (vistas.has(f.clase)) console.error(`Ficha duplicada: ${f.clase}`);
