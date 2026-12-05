@@ -68,3 +68,46 @@ export const MENSAJE_SIN_IDENTIFICADOS = 'Aún no tienes hallazgos identificados
 export const PERMISOS_TEXTO =
   'Para identificar un hallazgo necesitamos tu cámara. También puedes elegir una foto de tu galería: la app solo recibe la que escojas y no accede al resto de tus fotos. Todo se procesa en tu teléfono, sin internet.';
 export const PERMISOS_BOTON = 'Continuar';
+// ── v2: triaje (F11) ─────────────────────────────────────────────
+// Textos provisionales: revisarlos contra el protocolo de varamientos de PROFEPA/SEMARNAT.
+import type { NivelAccion, PreguntaTriaje } from '../tipos/triaje';
+
+export const TITULO_TRIAJE = '¿Cómo está el animal?';
+
+export const PREGUNTAS_TRIAJE: Record<PreguntaTriaje, string> = {
+  se_mueve: '¿Se mueve o respira?',
+  heridas_o_redes: '¿Ves heridas, redes, anzuelos o plástico enredado?',
+  olor_o_hinchado: '¿Huele mal o se ve hinchado?',
+  personas_cerca: '¿Hay personas o perros cerca de él?',
+};
+
+export const RESPUESTA_SI = 'Sí';
+export const RESPUESTA_NO = 'No';
+export const RESPUESTA_NO_SE = 'No sé';
+
+export const ETIQUETA_NIVEL_ACCION: Record<NivelAccion, string> = {
+  observar: 'Observa a distancia',
+  reportar: 'Reporta a PROFEPA',
+  emergencia: 'Llama al 911 y aléjate',
+};
+
+export const TEXTO_R1_CETACEO = 'Llama al 911 y aléjate. No lo empujes al mar ni te subas a él.';
+export const TEXTO_R2_MUERTO = 'Parece muerto. No lo toques; reporta a PROFEPA con tu ubicación.';
+export const TEXTO_R3_HERIDO =
+  'Parece herido o enredado. No intentes ayudarlo tú; reporta a PROFEPA con tu ubicación.';
+export const TEXTO_DUDA = 'No estamos seguros de su estado. Ante la duda, repórtalo.';
+export const TEXTO_R6_OBSERVAR =
+  'Parece estar descansando. Obsérvalo a distancia; si cambia, repórtalo.';
+export const TEXTO_PROVISIONAL =
+  'Contesta las preguntas para una recomendación más precisa. Mientras, no te acerques.';
+export const TEXTO_PERSONAS_CERCA = 'Pide a la gente que se aleje y mantén a los perros con correa.';
+
+export const PISTA_ESTADO = {
+  vivo: 'Parece vivo',
+  muerto: 'Parece muerto',
+} as const;
+export const ACLARACION_PISTA = 'Pista del modelo, orientativa. Tus respuestas pesan más.';
+
+// Red de seguridad cuando no se identifica el hallazgo (F11, paso 3)
+export const RED_SEGURIDAD =
+  'Si es un animal marino varado, herido o muerto, no te acerques y avisa a PROFEPA.';
