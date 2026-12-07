@@ -1,0 +1,30 @@
+{
+ "variante": "int8",
+ "tamano_mb": 2.61,
+ "clases": [
+  "ballena_gris",
+  "botella_plastico",
+  "cangrejo_rayado",
+  "colilla",
+  "delfin",
+  "erizo_morado",
+  "lobo_marino",
+  "otro",
+  "raya"
+ ],
+ "temperatura": 0.909,
+ "ece_prueba_antes": 0.0247,
+ "ece_prueba_despues": 0.0655,
+ "exactitud_prueba": 0.7727,
+ "recall_prueba": {
+  "ballena_gris": 0.7667,
+  "botella_plastico": 0.8,
+  "cangrejo_rayado": 0.8667,
+  "colilla": 0.7333,
+  "delfin": 0.7667,
+  "erizo_morado": 0.9,
+  "lobo_marino": 0.7,
+  "otro": 0.6957,
+  "raya": 0.7667
+ }
+}
