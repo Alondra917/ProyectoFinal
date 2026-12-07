@@ -338,7 +338,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
                 <ReporteAutoridad
                   nivel={decision.nivel}
                   datos={{
-                    nombre: ficha.nombre_visible.toLowerCase(),
+                    nombre: `${ficha.articulo} ${ficha.nombre_visible.toLowerCase()}`,
                     decision,
                     respuestas,
                     ubicacion,
@@ -373,7 +373,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
                   compacto
                   nivel="observar"
                   datos={{
-                    nombre: 'animal marino',
+                    nombre: 'un animal marino',
                     decision: null,
                     respuestas: {},
                     ubicacion: null,

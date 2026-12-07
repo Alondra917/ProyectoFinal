@@ -17,7 +17,8 @@
     "grupo": "basura",
     "requiere_triaje": false,
     "riesgo_cadaver": null,
-    "autoridades": []
+    "autoridades": [],
+    "articulo": "una"
   },
   {
     "clase": "colilla",
@@ -37,7 +38,8 @@
     "grupo": "basura",
     "requiere_triaje": false,
     "riesgo_cadaver": null,
-    "autoridades": []
+    "autoridades": [],
+    "articulo": "una"
   },
   {
     "clase": "erizo_morado",
@@ -57,7 +59,8 @@
     "grupo": "invertebrado",
     "requiere_triaje": false,
     "riesgo_cadaver": null,
-    "autoridades": []
+    "autoridades": [],
+    "articulo": "un"
   },
   {
     "clase": "lobo_marino",
@@ -81,7 +84,8 @@
     "autoridades": [
       "profepa",
       "emergencias_911"
-    ]
+    ],
+    "articulo": "un"
   },
   {
     "clase": "cangrejo_rayado",
@@ -102,6 +106,80 @@
     "grupo": "invertebrado",
     "requiere_triaje": false,
     "riesgo_cadaver": null,
-    "autoridades": []
+    "autoridades": [],
+    "articulo": "un"
+  },
+  {
+    "clase": "ballena_gris",
+    "nombre_visible": "Ballena gris",
+    "nivel_riesgo": "peligro",
+    "descripcion": "Ballena de hasta unos 15 metros que cada invierno migra frente a la costa de Baja California rumbo a las lagunas de Baja California Sur. Es una especie protegida en México.",
+    "precaucion": [
+      "No te acerques ni la toques, esté viva o muerta.",
+      "No intentes regresarla al mar: puede lastimarte y lastimarse.",
+      "Aleja a otras personas y a los perros."
+    ],
+    "si_hay_problema": "Llama al 911 y reporta a PROFEPA con tu ubicación. Espera a las autoridades a distancia.",
+    "fuente": {
+      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
+      "url": null,
+      "consultado": null
+    },
+    "grupo": "cetaceo",
+    "requiere_triaje": true,
+    "riesgo_cadaver": "Al descomponerse, el cadáver de una ballena acumula gases y puede reventar, lanzando restos alrededor. También puede transmitir enfermedades. Mantente a varios metros y nunca te subas encima.",
+    "autoridades": [
+      "emergencias_911",
+      "profepa"
+    ],
+    "articulo": "una"
+  },
+  {
+    "clase": "delfin",
+    "nombre_visible": "Delfín",
+    "nivel_riesgo": "peligro",
+    "descripcion": "Mamífero marino. En la costa de Baja California los más comunes son el delfín común y la tonina (delfín nariz de botella). Todos los mamíferos marinos están protegidos en México.",
+    "precaucion": [
+      "No lo toques ni intentes regresarlo al mar.",
+      "Si está vivo, no le eches agua en el espiráculo (el orificio de la cabeza por donde respira).",
+      "Aleja a otras personas y a los perros."
+    ],
+    "si_hay_problema": "Llama al 911 y reporta a PROFEPA con tu ubicación. Un delfín varado vivo necesita ayuda de especialistas lo antes posible.",
+    "fuente": {
+      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
+      "url": null,
+      "consultado": null
+    },
+    "grupo": "cetaceo",
+    "requiere_triaje": true,
+    "riesgo_cadaver": "Un delfín muerto puede transmitir enfermedades a personas y mascotas. No lo toques ni lo muevas: las autoridades pueden necesitarlo para saber de qué murió.",
+    "autoridades": [
+      "emergencias_911",
+      "profepa"
+    ],
+    "articulo": "un"
+  },
+  {
+    "clase": "raya",
+    "nombre_visible": "Raya",
+    "nivel_riesgo": "precaucion",
+    "descripcion": "Pez aplanado que se entierra en la arena en aguas poco profundas. La raya redonda tiene un aguijón venenoso en la cola y es una causa común de picaduras en playas de Baja California y California.",
+    "precaucion": [
+      "Al entrar al mar, camina arrastrando los pies: así se alejan antes de que las pises.",
+      "No la toques aunque esté en la orilla o parezca muerta: el aguijón sigue siendo peligroso."
+    ],
+    "si_hay_problema": "Si te pica, sal del agua, sumerge la zona en agua lo más caliente que aguantes sin quemarte y busca atención médica. Si hay sangrado abundante o reacción fuerte, llama al 911.",
+    "fuente": {
+      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
+      "url": null,
+      "consultado": null
+    },
+    "grupo": "pez",
+    "requiere_triaje": false,
+    "riesgo_cadaver": null,
+    "autoridades": [
+      "emergencias_911"
+    ],
+    "articulo": "una"
   }
 ]

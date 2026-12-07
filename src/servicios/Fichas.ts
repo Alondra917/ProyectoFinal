@@ -45,6 +45,9 @@ function validar(lista: Ficha[]) {
         if (!obtenerAutoridad(id)) console.error(`Ficha "${f.clase}": la autoridad "${id}" no existe`);
       }
     }
+    if (f.articulo !== 'un' && f.articulo !== 'una') {
+      console.error(`Ficha "${f.clase}": articulo debe ser "un" o "una"`);
+    }
     if (f.requiere_triaje) {
       if (vacio(f.riesgo_cadaver)) console.error(`Ficha "${f.clase}": requiere_triaje sin riesgo_cadaver`);
       if (!f.autoridades?.length) console.error(`Ficha "${f.clase}": requiere_triaje sin autoridades`);

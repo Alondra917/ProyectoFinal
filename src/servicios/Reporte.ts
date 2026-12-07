@@ -7,7 +7,7 @@ import type { EstadoReporte } from '../tipos/hallazgo';
 import { ID_EMERGENCIAS, ID_PROFEPA } from './Autoridades';
 
 export type DatosReporte = {
-  nombre: string; // nombre_visible de la ficha, o "animal marino" en la red de seguridad
+  nombre: string; // con artículo: "una ballena gris", o "un animal marino" en la red de seguridad
   decision: DecisionTriaje | null;
   respuestas: Partial<RespuestasTriaje>;
   ubicacion: Coordenadas | null;
@@ -47,7 +47,7 @@ export function armarGuion(d: DatosReporte): string {
         ? 'No hay personas cerca.'
         : '';
   return [
-    `Encontré un ${d.nombre} que ${describirEstado(d.decision, d.respuestas)}`,
+    `Encontré ${d.nombre} que ${describirEstado(d.decision, d.respuestas)}`,
     `en ${textoUbicacion(d.ubicacion)},`,
     `el ${fechaHora(d.fecha)}.`,
     personas,

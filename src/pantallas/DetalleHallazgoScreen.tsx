@@ -161,7 +161,7 @@ export default function DetalleHallazgoScreen({ navigation, route }: Props) {
               <ReporteAutoridad
                 nivel={decision.nivel}
                 datos={{
-                  nombre: ficha.nombre_visible.toLowerCase(),
+                  nombre: `${ficha.articulo} ${ficha.nombre_visible.toLowerCase()}`,
                   decision,
                   respuestas,
                   ubicacion:

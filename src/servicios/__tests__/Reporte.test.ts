@@ -10,7 +10,7 @@ const decision = (regla: DecisionTriaje['regla']): DecisionTriaje => ({
 });
 
 const base = {
-  nombre: 'Lobo marino californiano',
+  nombre: 'un lobo marino californiano',
   decision: decision('R2'),
   respuestas: { se_mueve: 'no', personas_cerca: 'si' } as const,
   ubicacion: { latitud: 31.8667123, longitud: -116.5964456 },
@@ -20,7 +20,7 @@ const base = {
 describe('Reporte (F12)', () => {
   test('el guion incluye especie, estado, coordenadas y personas', () => {
     const g = armarGuion(base);
-    expect(g).toContain('Lobo marino californiano');
+    expect(g).toContain('Encontré un lobo marino californiano que');
     expect(g).toContain('parece muerto');
     expect(g).toContain('31.86671, -116.59645');
     expect(g).toContain('Hay personas cerca.');

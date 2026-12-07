@@ -25,3 +25,23 @@ describe('autoridades.json (D17)', () => {
     }
   });
 });
+
+describe('fichas del lote 1 (v2)', () => {
+  const porClase = Object.fromEntries(fichas.map((f) => [f.clase, f]));
+
+  test('existen las fichas de ballena gris, delfín y raya', () => {
+    for (const c of ['ballena_gris', 'delfin', 'raya']) expect(porClase[c]).toBeDefined();
+  });
+
+  test('ballena y delfín son cetáceos con triaje; la raya no lleva triaje', () => {
+    expect(porClase.ballena_gris.grupo).toBe('cetaceo');
+    expect(porClase.delfin.grupo).toBe('cetaceo');
+    expect(porClase.ballena_gris.requiere_triaje).toBe(true);
+    expect(porClase.delfin.requiere_triaje).toBe(true);
+    expect(porClase.raya.requiere_triaje).toBe(false);
+  });
+
+  test('toda ficha tiene artículo "un" o "una"', () => {
+    for (const f of fichas) expect(['un', 'una']).toContain(f.articulo);
+  });
+});

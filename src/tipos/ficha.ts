@@ -22,6 +22,7 @@ export type Ficha = {
   requiere_triaje: boolean; // pinnípedos, cetáceos y tortugas (D16)
   riesgo_cadaver: string | null; // advertencia si está muerto o enfermo (D18)
   autoridades: string[]; // ids de autoridades.json, en orden de prioridad
+  articulo: 'un' | 'una'; // para el guion del reporte: "Encontré una ballena gris…"
 };
 
 export type GrupoFicha =
