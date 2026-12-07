@@ -124,3 +124,160 @@ for i, clase in enumerate(clases):
     ejes[i][0].set_title(clase, loc='left', fontsize=10)
 plt.tight_layout()
 plt.show()
+
+"""# v2 (proyecto de IA) — Lote 1 y modelo de estado
+Spec: `specs/03-model.md`, sección "Versión 2" (D21, D22, D23).
+
+Para la v2 corre las celdas **1, 2 y 6 a 9** (la 2 define `get` y `API`). Las celdas 3 a 5 son de la v1 y no hace falta repetirlas.
+Todo es reanudable: si Colab se reinicia, vuelve a correr 1, 2 y la celda donde se quedó.
+
+Salidas:
+- `inaturalist/ballena_gris/`, `inaturalist/delfin/`, `inaturalist/raya/` y fotos de lobos muertos agregadas a `inaturalist/lobo_marino/`.
+- `estado_inat/muerto/` y `estado_inat/vivo/` para el modelo de vivo o muerto (fuera de `inaturalist/` a propósito).
+- Todas las fotos se registran en `inaturalist/metadata.csv` (licencia y atribución), con la columna nueva `estado`.
+"""
+
+# 6. Configuración v2
+import os, csv, glob
+
+REGION = '8501,14'   # D21: Baja California + California
+VIVO, MUERTO = 18, 19   # anotación 17 "Alive or Dead": 18 = Alive, 19 = Dead (20 = Cannot Be Determined, se ignora)
+FILTROS_V2 = {'place_id': REGION, 'quality_grade': 'research', 'captive': 'false', 'photos': 'true'}
+
+INAT = f'{BASE}/inaturalist'
+ESTADO = f'{BASE}/estado_inat'
+
+# Taxones (ids consultados en la API el 2026-12-04; se verifican abajo por nombre)
+TAXONES = {
+    'eschrichtius': ('Eschrichtius robustus', 41478),
+    'delphinus':    ('Delphinus', 41524),
+    'tursiops':     ('Tursiops truncatus', 41482),
+    'urobatis':     ('Urobatis halleri', 114782),
+    'myliobatis':   ('Myliobatis californica', 51491),
+    'zalophus':     ('Zalophus californianus', 41740),
+}
+for corto, (nombre, tid) in TAXONES.items():
+    t = get(f'{API}/taxa/{tid}').json()['results'][0]
+    assert t['name'] == nombre, f'El id {tid} es {t["name"]}, no {nombre}'
+    print(f'{corto:13} {tid:7} {nombre} ({t.get("preferred_common_name")})')
+
+# Plan de descarga del modelo principal: (clase, taxón, anotación, máximo)
+#   anotación: MUERTO = solo muertos; 'no_muerto' = sin los marcados como muertos; None = sin filtro
+# D23: las clases con triaje llevan ~30 % de fotos de animales muertos.
+PLAN_CLASES = [
+    ('ballena_gris', 'eschrichtius', MUERTO, 75),
+    ('ballena_gris', 'eschrichtius', 'no_muerto', 175),
+    ('delfin', 'delphinus', MUERTO, 38),
+    ('delfin', 'tursiops', MUERTO, 37),
+    ('delfin', 'delphinus', 'no_muerto', 88),
+    ('delfin', 'tursiops', 'no_muerto', 87),
+    ('raya', 'urobatis', None, 125),
+    ('raya', 'myliobatis', None, 125),
+    ('lobo_marino', 'zalophus', MUERTO, 75),   # se suman a las 250 fotos de la v1
+]
+
+# Plan del modelo de estado: hasta 120 fotos por taxón y estado
+POR_TAXON_ESTADO = 120
+PLAN_ESTADO = [(carpeta, corto, valor, POR_TAXON_ESTADO)
+               for carpeta, valor in (('muerto', MUERTO), ('vivo', VIVO))
+               for corto in ('zalophus', 'eschrichtius', 'delphinus', 'tursiops')]
+
+# 7. Función de descarga (reanudable y sin duplicados)
+# Nombre de archivo: <taxón>_<estado>_<idObservación>.jpg. Así se puede contar cuántas lleva cada parte del plan
+# y se evita bajar dos veces la misma observación en una carpeta (las fotos de la v1 se llaman <idObservación>.jpg).
+def ids_en(carpeta):
+    return {os.path.splitext(f)[0].split('_')[-1] for f in os.listdir(carpeta)}
+
+meta_path = f'{INAT}/metadata.csv'
+campos = ['archivo', 'clase', 'taxon', 'obs_id', 'licencia', 'atribucion', 'url', 'estado']
+
+def descargar(carpeta, clase, corto, anotacion, maximo):
+    nombre, tid = TAXONES[corto]
+    etiqueta = {MUERTO: 'muerto', VIVO: 'vivo', 'no_muerto': 'nomuerto', None: 'todos'}[anotacion]
+    prefijo = f'{corto}_{etiqueta}'
+    os.makedirs(carpeta, exist_ok=True)
+    n = len(glob.glob(f'{carpeta}/{prefijo}_*.jpg'))
+    vistos = ids_en(carpeta)
+
+    base = {**FILTROS_V2, 'taxon_id': tid, 'order_by': 'id', 'order': 'asc', 'per_page': 100}
+    if anotacion in (MUERTO, VIVO):
+        consultas = [{'term_id': 17, 'term_value_id': anotacion}]
+    elif anotacion == 'no_muerto':
+        # La API no acepta "todo menos muertos" en una sola consulta (probado el 2026-12-04):
+        # primero las anotadas como vivas (más confiables) y luego las que no tienen anotación.
+        consultas = [{'term_id': 17, 'term_value_id': VIVO}, {'without_term_id': 17}]
+    else:
+        consultas = [{}]
+
+    nuevo = not os.path.exists(meta_path) or os.path.getsize(meta_path) == 0
+    with open(meta_path, 'a', newline='') as meta:
+        w = csv.DictWriter(meta, fieldnames=campos, extrasaction='ignore')
+        if nuevo:
+            w.writeheader()
+        for extra in consultas:
+            pagina = 1
+            while n < maximo:
+                res = get(f'{API}/observations', {**base, **extra, 'page': pagina}).json()['results']
+                if not res:
+                    break
+                for obs in res:
+                    if n >= maximo:
+                        break
+                    if str(obs['id']) in vistos or not obs.get('photos'):
+                        continue
+                    try:
+                        foto = obs['photos'][0]
+                        url = foto['url'].replace('square', 'medium')
+                        contenido = get(url).content
+                    except Exception as e:
+                        print('Error con la observación', obs['id'], e)
+                        continue
+                    ruta = f"{carpeta}/{prefijo}_{obs['id']}.jpg"
+                    with open(ruta, 'wb') as f:
+                        f.write(contenido)
+                    w.writerow({'archivo': ruta, 'clase': clase, 'taxon': nombre, 'obs_id': obs['id'],
+                                'licencia': foto.get('license_code'), 'atribucion': foto.get('attribution'),
+                                'url': url, 'estado': etiqueta})
+                    vistos.add(str(obs['id']))
+                    n += 1
+                    time.sleep(0.2)
+                pagina += 1
+                time.sleep(1)
+    print(f'{clase:13} {prefijo:22} {n}/{maximo}')
+    return n
+
+# 8. Descargar las clases nuevas del modelo principal (D21-D23)
+for clase, corto, anotacion, maximo in PLAN_CLASES:
+    descargar(f'{INAT}/{clase}', clase, corto, anotacion, maximo)
+
+for clase in ('ballena_gris', 'delfin', 'raya', 'lobo_marino'):
+    print(clase, len(os.listdir(f'{INAT}/{clase}')), 'fotos en total')
+
+# 9. Descargar el dataset del modelo de estado (vivo o muerto)
+for carpeta, corto, valor, maximo in PLAN_ESTADO:
+    descargar(f'{ESTADO}/{carpeta}', f'estado_{carpeta}', corto, valor, maximo)
+
+for carpeta in ('muerto', 'vivo'):
+    archivos = os.listdir(f'{ESTADO}/{carpeta}')
+    por_taxon = {}
+    for a in archivos:
+        por_taxon[a.split('_')[0]] = por_taxon.get(a.split('_')[0], 0) + 1
+    print(carpeta, len(archivos), 'fotos', por_taxon)
+
+# 10. Revisión visual del estado: 16 fotos al azar de cada carpeta.
+# La anotación "Alive or Dead" la ponen voluntarios: si ves fotos mal etiquetadas,
+# muévelas a ProyectoFinal_modelo/estado_inat/_descartadas/ (el entrenamiento la ignora) y anota cuántas fueron.
+import os, random
+import matplotlib.pyplot as plt
+from PIL import Image
+
+random.seed(42)
+fig, ejes = plt.subplots(2, 16, figsize=(32, 4.4))
+for i, carpeta in enumerate(('muerto', 'vivo')):
+    archivos = sorted(os.listdir(f'{ESTADO}/{carpeta}'))
+    for j, nombre in enumerate(random.sample(archivos, min(16, len(archivos)))):
+        ejes[i][j].imshow(Image.open(f'{ESTADO}/{carpeta}/{nombre}'))
+        ejes[i][j].set_title(nombre[:22], fontsize=6)
+        ejes[i][j].axis('off')
+plt.tight_layout()
+plt.show()
