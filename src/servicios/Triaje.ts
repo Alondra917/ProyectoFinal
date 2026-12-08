@@ -48,9 +48,13 @@ export function decidirNivel(
     };
   };
 
-  // R2: no se mueve y (el modelo dice muerto o hay señales de descomposición).
-  // R1 (D28): si es un cetáceo, sube a emergencia porque el cadáver puede reventar.
-  if (r.se_mueve === 'no' && (modeloDiceMuerto || r.olor_o_hinchado === 'si')) {
+  // R2: no se mueve ni respira; o la persona no sabe, pero el modelo dice muerto o hay
+  // señales de descomposición. R1 (D28): si es un cetáceo, sube a emergencia porque el
+  // cadáver puede reventar.
+  const pareceMuerto =
+    r.se_mueve === 'no' ||
+    (r.se_mueve === 'no_se' && (modeloDiceMuerto || r.olor_o_hinchado === 'si'));
+  if (pareceMuerto) {
     return ficha.grupo === 'cetaceo'
       ? decidir('emergencia', 'R1', TEXTO_R1_CETACEO, true)
       : decidir('reportar', 'R2', TEXTO_R2_MUERTO, true);

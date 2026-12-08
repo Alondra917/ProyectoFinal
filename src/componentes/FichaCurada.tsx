@@ -12,17 +12,27 @@ import {
 
 export default function FichaCurada({ ficha }: { ficha: Ficha }) {
   const { fuente } = ficha;
+  // Con triaje, la precaución y "Si hay un problema" repetían la tarjeta de nivel y el reporte (F07, paso 3).
+  const completa = !ficha.requiere_triaje;
 
   return (
     <View style={styles.ficha}>
       <TarjetaVidrio variante="vidrioSinBlur" style={styles.tarjeta}>
         <Text style={styles.etiqueta}>{ETIQUETA_DESCRIPCION}</Text>
         <Text style={styles.cuerpo}>{ficha.descripcion}</Text>
+        {/* Con triaje, los consejos van aquí, sin el recuadro de color (F07, paso 3) */}
+        {!completa &&
+          ficha.precaucion.map((linea) => (
+            <View key={linea} style={styles.consejo}>
+              <Text style={styles.vineta}>•</Text>
+              <Text style={styles.cuerpo}>{linea}</Text>
+            </View>
+          ))}
       </TarjetaVidrio>
 
-      <PrecaucionRiesgo nivel={ficha.nivel_riesgo} lineas={ficha.precaucion} />
+      {completa && <PrecaucionRiesgo nivel={ficha.nivel_riesgo} lineas={ficha.precaucion} />}
 
-      {ficha.si_hay_problema ? (
+      {completa && ficha.si_hay_problema ? (
         <TarjetaVidrio variante="vidrioSinBlur" style={styles.tarjeta}>
           <Text style={styles.etiqueta}>{ETIQUETA_SI_HAY_PROBLEMA}</Text>
           <Text style={styles.cuerpo}>{ficha.si_hay_problema}</Text>
@@ -44,7 +54,9 @@ const styles = StyleSheet.create({
   ficha: { gap: espacios.m, alignSelf: 'stretch' },
   tarjeta: { gap: espacios.s },
   etiqueta: { fontFamily: fuentes.tituloSuave, fontSize: 18, color: colores.texto },
-  cuerpo: { fontSize: 16, lineHeight: 23, color: colores.texto },
+  cuerpo: { flexShrink: 1, fontSize: 16, lineHeight: 23, color: colores.texto },
+  consejo: { flexDirection: 'row', gap: espacios.s },
+  vineta: { fontSize: 16, lineHeight: 23, color: colores.acentoInicio },
   fuenteFila: {
     flexDirection: 'row',
     alignItems: 'flex-start',

@@ -21,10 +21,13 @@ describe('decidirNivel (F11)', () => {
   // Tabla de casos: [descripción, ficha, estado, respuestas, nivel esperado, regla esperada]
   const casos: [string, FichaPrueba, EstadoModelo | null, Partial<RespuestasTriaje>, string, string][] = [
     ['R1: ballena que no se mueve y huele mal', ballena, null, { ...sano, se_mueve: 'no', olor_o_hinchado: 'si' }, 'emergencia', 'R1'],
+    ['R1: delfín que no se mueve, sin heridas ni olor (probado en iPhone)', ballena, null, { ...sano, se_mueve: 'no' }, 'emergencia', 'R1'],
     ['R6: ballena que se mueve sin problemas (puede estar en el mar)', ballena, null, sano, 'observar', 'R6'],
     ['R3: ballena enredada', ballena, null, { ...sano, heridas_o_redes: 'si' }, 'reportar', 'R3'],
     ['Provisional: ballena sin respuestas (sin alarma de 911)', ballena, null, {}, 'reportar', 'provisional'],
     ['R2: no se mueve y el modelo dice muerto', loboMarino, muerto, { ...sano, se_mueve: 'no' }, 'reportar', 'R2'],
+    ['R2: no se mueve, sin heridas ni olor, sin modelo', loboMarino, null, { ...sano, se_mueve: 'no' }, 'reportar', 'R2'],
+    ['R2: no sabe si se mueve y huele mal', loboMarino, null, { ...sano, se_mueve: 'no_se', olor_o_hinchado: 'si' }, 'reportar', 'R2'],
     ['R2: no se mueve y huele mal, sin modelo', loboMarino, null, { ...sano, se_mueve: 'no', olor_o_hinchado: 'si' }, 'reportar', 'R2'],
     ['R3: herido o enredado', loboMarino, vivo, { ...sano, heridas_o_redes: 'si' }, 'reportar', 'R3'],
     ['R4: se mueve pero el modelo dice muerto con confianza', loboMarino, muerto, sano, 'reportar', 'R4'],
@@ -60,18 +63,18 @@ describe('decidirNivel (F11)', () => {
       for (const heridas_o_redes of valores)
         for (const olor_o_hinchado of valores) {
           const d = decidirNivel(ballena, null, { se_mueve, heridas_o_redes, olor_o_hinchado });
-          const pareceMuerto = se_mueve === 'no' && olor_o_hinchado === 'si';
+          const pareceMuerto = se_mueve === 'no' || (se_mueve === 'no_se' && olor_o_hinchado === 'si');
           expect(d.nivel === 'emergencia').toBe(pareceMuerto);
         }
   });
 
-  test('nunca devuelve "observar" si alguna señal indica problema', () => {
+  test('nunca devuelve "observar" si no se mueve o tiene heridas', () => {
     const valores = ['si', 'no', 'no_se'] as const;
     for (const se_mueve of valores)
       for (const heridas_o_redes of valores)
         for (const olor_o_hinchado of valores) {
           const d = decidirNivel(loboMarino, null, { se_mueve, heridas_o_redes, olor_o_hinchado });
-          if (heridas_o_redes === 'si' || (se_mueve === 'no' && olor_o_hinchado === 'si')) {
+          if (heridas_o_redes === 'si' || se_mueve === 'no') {
             expect(d.nivel).not.toBe('observar');
           }
         }
