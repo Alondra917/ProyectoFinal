@@ -16,6 +16,7 @@ import {
   ETIQUETA_GUION,
   ETIQUETA_REPORTADO,
   MENSAJE_NO_SE_PUEDE_LLAMAR,
+  TEXTO_SI_CAMBIA,
   TITULO_REPORTE,
 } from '../datos/textos';
 
@@ -26,10 +27,19 @@ type Props = {
   alReportar: (estado: 'llamada_iniciada' | 'compartido') => void;
   // Red de seguridad (F11, paso 3): solo el botón, sin guion ni compartir.
   compacto?: boolean;
+  // D16 (ajuste): en "observar" con el animal vivo, una línea y un botón secundario, sin guion.
+  discreto?: boolean;
 };
 
 // F12: botones para llamar (la persona confirma la llamada, D19), guion y compartir.
-export default function ReporteAutoridad({ nivel, datos, reporte, alReportar, compacto = false }: Props) {
+export default function ReporteAutoridad({
+  nivel,
+  datos,
+  reporte,
+  alReportar,
+  compacto = false,
+  discreto = false,
+}: Props) {
   const { principal, secundarias } = autoridadesPorNivel(nivel, datos.respuestas);
   const autoridadPrincipal = obtenerAutoridad(principal);
   const otras = secundarias.map(obtenerAutoridad).filter((a): a is Autoridad => a !== null);
@@ -53,6 +63,26 @@ export default function ReporteAutoridad({ nivel, datos, reporte, alReportar, co
     } catch (e) {
       console.error('Error al compartir el reporte:', e);
     }
+  }
+
+  if (discreto) {
+    return (
+      <View style={styles.discreto}>
+        <View style={styles.discretoFila}>
+          <Feather name="info" size={14} color={colores.textoSecundario} />
+          <Text style={styles.discretoTexto}>{TEXTO_SI_CAMBIA}</Text>
+          {reportado && (
+            <View style={styles.insignia}>
+              <Feather name="check" size={12} color="#6FD3A0" />
+              <Text style={styles.insigniaTexto}>{ETIQUETA_REPORTADO}</Text>
+            </View>
+          )}
+        </View>
+        {autoridadPrincipal && (
+          <BotonLlamar autoridad={autoridadPrincipal} onPress={() => llamar(autoridadPrincipal)} />
+        )}
+      </View>
+    );
   }
 
   return (
@@ -144,6 +174,9 @@ function BotonLlamar({
 
 const styles = StyleSheet.create({
   tarjeta: { gap: espacios.m },
+  discreto: { alignSelf: 'stretch', gap: espacios.s, paddingHorizontal: espacios.xs },
+  discretoFila: { flexDirection: 'row', alignItems: 'flex-start', gap: espacios.s },
+  discretoTexto: { flex: 1, fontSize: 14, lineHeight: 19, color: colores.textoSecundario },
   encabezado: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   titulo: { fontFamily: fuentes.tituloSuave, fontSize: 20, color: colores.texto },
   insignia: {

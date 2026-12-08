@@ -5,7 +5,7 @@ import type { RootStackParamList } from '../navegacion/tipos';
 import type { Hallazgo } from '../tipos/hallazgo';
 import { actualizarReporte, actualizarTriaje, obtenerHallazgo } from '../servicios/Historial';
 import { decidirNivel } from '../servicios/Triaje';
-import { reporteSegunNivel } from '../servicios/Reporte';
+import { reporteDiscreto, reporteSegunNivel } from '../servicios/Reporte';
 import type { PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
 import { estadoGuardado } from '../servicios/Estado';
 import PreguntasTriaje from '../componentes/PreguntasTriaje';
@@ -158,6 +158,7 @@ export default function DetalleHallazgoScreen({ navigation, route }: Props) {
             <TarjetaNivelAccion decision={decision} />
             <View style={styles.ancho}>
               <ReporteAutoridad
+                discreto={reporteDiscreto(decision.nivel, estadoModelo)}
                 nivel={decision.nivel}
                 datos={{
                   nombre: `${ficha.articulo} ${ficha.nombre_visible.toLowerCase()}`,

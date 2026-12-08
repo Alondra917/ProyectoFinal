@@ -23,7 +23,7 @@ import { imagenATensor } from '../servicios/ImagenATensor';
 import { obtenerFicha } from '../servicios/Fichas';
 import { guardarHallazgo } from '../servicios/Historial';
 import { decidirNivel } from '../servicios/Triaje';
-import { reporteSegunNivel } from '../servicios/Reporte';
+import { reporteDiscreto, reporteSegunNivel } from '../servicios/Reporte';
 import { obtenerUbicacion } from '../servicios/Ubicacion';
 import type { Coordenadas } from '../servicios/Ubicacion';
 import type { EstadoModelo, PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
@@ -339,6 +339,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
                 />
                 <TarjetaNivelAccion decision={decision} />
                 <ReporteAutoridad
+                  discreto={reporteDiscreto(decision.nivel, estadoModelo)}
                   nivel={decision.nivel}
                   datos={{
                     nombre: `${ficha.articulo} ${ficha.nombre_visible.toLowerCase()}`,

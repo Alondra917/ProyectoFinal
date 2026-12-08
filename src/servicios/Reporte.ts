@@ -2,7 +2,7 @@
 // Funciones puras para poder probarlas.
 
 import type { Coordenadas } from './Ubicacion';
-import type { DecisionTriaje, NivelAccion, RespuestasTriaje } from '../tipos/triaje';
+import type { DecisionTriaje, EstadoModelo, NivelAccion, RespuestasTriaje } from '../tipos/triaje';
 import type { EstadoReporte } from '../tipos/hallazgo';
 import { ID_EMERGENCIAS, ID_PROFEPA } from './Autoridades';
 
@@ -83,4 +83,11 @@ export function autoridadesPorNivel(
 export function reporteSegunNivel(nivel: NivelAccion, actual: EstadoReporte): EstadoReporte {
   if (actual === 'llamada_iniciada' || actual === 'compartido') return actual;
   return nivel === 'observar' ? 'no_aplica' : 'pendiente';
+}
+
+// D16 (ajuste 2026-12-07): en "observar", el reporte se muestra discreto (una línea y un botón secundario),
+// salvo que el modelo de estado diga "muerto", con cualquier confianza: ahí modelo y respuestas no
+// coinciden y se queda la tarjeta completa.
+export function reporteDiscreto(nivel: NivelAccion, estado: EstadoModelo | null): boolean {
+  return nivel === 'observar' && estado?.estado !== 'muerto';
 }

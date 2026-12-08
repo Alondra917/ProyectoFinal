@@ -122,3 +122,7 @@ export const MENSAJE_NO_SE_PUEDE_LLAMAR =
   'Este dispositivo no puede hacer llamadas. Marca desde un teléfono:';
 export const ETIQUETA_REPORTE_PENDIENTE = 'Reporte pendiente';
 export const ETIQUETA_REPORTADO = 'Reportado';
+
+// Reporte discreto en "observar" (D16, ajuste)
+export const TEXTO_SI_CAMBIA =
+  'Si cambia (se ve herido, enredado o deja de moverse), avisa a PROFEPA.';

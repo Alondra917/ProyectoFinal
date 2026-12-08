@@ -1,4 +1,4 @@
-import { armarGuion, autoridadesPorNivel, describirEstado, enlaceMapa, reporteSegunNivel, textoCompartir } from '../Reporte';
+import { armarGuion, autoridadesPorNivel, describirEstado, enlaceMapa, reporteDiscreto, reporteSegunNivel, textoCompartir } from '../Reporte';
 import type { DecisionTriaje } from '../../tipos/triaje';
 
 const decision = (regla: DecisionTriaje['regla']): DecisionTriaje => ({
@@ -60,5 +60,24 @@ describe('reporteSegunNivel (F11 paso 6)', () => {
     expect(reporteSegunNivel('reportar', 'no_aplica')).toBe('pendiente');
     expect(reporteSegunNivel('emergencia', 'no_aplica')).toBe('pendiente');
     expect(reporteSegunNivel('observar', 'pendiente')).toBe('no_aplica');
+  });
+});
+
+describe('reporteDiscreto (D16, ajuste)', () => {
+  const vivo = { estado: 'vivo' as const, confianza: 0.95, confiable: true };
+  const muertoDudoso = { estado: 'muerto' as const, confianza: 0.55, confiable: false };
+
+  test('en "observar" con modelo vivo o sin modelo, el reporte es discreto', () => {
+    expect(reporteDiscreto('observar', vivo)).toBe(true);
+    expect(reporteDiscreto('observar', null)).toBe(true);
+  });
+
+  test('si el modelo dice "muerto", aunque sea con poca confianza, se queda la tarjeta completa', () => {
+    expect(reporteDiscreto('observar', muertoDudoso)).toBe(false);
+  });
+
+  test('en "reportar" y "emergencia" nunca es discreto', () => {
+    expect(reporteDiscreto('reportar', vivo)).toBe(false);
+    expect(reporteDiscreto('emergencia', null)).toBe(false);
   });
 });
