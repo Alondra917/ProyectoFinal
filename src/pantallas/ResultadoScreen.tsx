@@ -16,7 +16,8 @@ import { BlurView } from 'expo-blur';
 import { Feather } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navegacion/tipos';
-import { clasificar } from '../servicios/Clasificador';
+import { clasificar, clasificarEstado } from '../servicios/Clasificador';
+import { usaModeloEstado } from '../servicios/Estado';
 import type { Resultado } from '../servicios/Clasificador';
 import { imagenATensor } from '../servicios/ImagenATensor';
 import { obtenerFicha } from '../servicios/Fichas';
@@ -46,15 +47,11 @@ import {
   SUGERENCIA_FOTO,
 } from '../datos/textos';
 
-// Pista del modelo de estado (03-model.md, Versión 2). Mientras no exista modelo_estado.tflite,
-// el triaje funciona solo con las preguntas (F11, casos de error).
-const ESTADO_MODELO: EstadoModelo | null = null;
-
 type Props = NativeStackScreenProps<RootStackParamList, 'Resultado'>;
 
 type Estado =
   | { tipo: 'clasificando' }
-  | { tipo: 'listo'; resultado: Resultado }
+  | { tipo: 'listo'; resultado: Resultado; estadoModelo: EstadoModelo | null }
   | { tipo: 'error'; mensaje: string };
 
 const FOTO_ALTO = 300;
@@ -89,7 +86,12 @@ export default function ResultadoScreen({ navigation, route }: Props) {
       try {
         const entrada = await imagenATensor(uri);
         const resultado = clasificar(entrada);
-        if (!cancelado) setEstado({ tipo: 'listo', resultado });
+        // F11 (D25): la pista de vivo o muerto solo se calcula para pinnípedos identificados.
+        // Si el modelo de estado no cargó o falla, queda en null y el triaje usa solo las preguntas.
+        const fichaPredicha =
+          resultado.confiable && resultado.clase !== 'otro' ? obtenerFicha(resultado.clase) : null;
+        const estadoModelo = usaModeloEstado(fichaPredicha) ? clasificarEstado(entrada) : null;
+        if (!cancelado) setEstado({ tipo: 'listo', resultado, estadoModelo });
       } catch (e) {
         if (!cancelado) {
           setEstado({ tipo: 'error', mensaje: e instanceof Error ? e.message : String(e) });
@@ -102,6 +104,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
   }, [uri, intento, fadeAnim, slideAnim]);
 
   const resultado = estado.tipo === 'listo' ? estado.resultado : null;
+  const estadoModelo = estado.tipo === 'listo' ? estado.estadoModelo : null;
   const identificado = resultado !== null && resultado.confiable && resultado.clase !== 'otro';
   const esOtro = resultado !== null && resultado.clase === 'otro';
   const ficha = identificado && resultado ? obtenerFicha(resultado.clase) : null;
@@ -116,8 +119,8 @@ export default function ResultadoScreen({ navigation, route }: Props) {
   const [fechaHallazgo] = useState(() => new Date());
 
   const decision = useMemo(
-    () => (conTriaje && ficha ? decidirNivel(ficha, ESTADO_MODELO, respuestas) : null),
-    [conTriaje, ficha, respuestas],
+    () => (conTriaje && ficha ? decidirNivel(ficha, estadoModelo, respuestas) : null),
+    [conTriaje, ficha, estadoModelo, respuestas],
   );
 
   // La ubicación se pide en cuanto hay triaje, para que el guion del reporte ya la tenga.
@@ -149,7 +152,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
       const triaje =
         decision && conTriaje
           ? {
-              estado: ESTADO_MODELO,
+              estado: estadoModelo,
               respuestas,
               nivel: decision.nivel,
               // Si había que reportar y no se hizo, queda pendiente en el historial (F12, paso 6).
@@ -330,7 +333,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
             {decision && ficha && (
               <>
                 <PreguntasTriaje
-                  estado={ESTADO_MODELO}
+                  estado={estadoModelo}
                   respuestas={respuestas}
                   alResponder={responder}
                 />

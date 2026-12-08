@@ -6,7 +6,8 @@ import type { Hallazgo } from '../tipos/hallazgo';
 import { actualizarReporte, actualizarTriaje, obtenerHallazgo } from '../servicios/Historial';
 import { decidirNivel } from '../servicios/Triaje';
 import { reporteSegunNivel } from '../servicios/Reporte';
-import type { EstadoModelo, PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
+import type { PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
+import { estadoGuardado } from '../servicios/Estado';
 import PreguntasTriaje from '../componentes/PreguntasTriaje';
 import ReporteAutoridad from '../componentes/ReporteAutoridad';
 import TarjetaNivelAccion from '../componentes/TarjetaNivelAccion';
@@ -105,18 +106,16 @@ export default function DetalleHallazgoScreen({ navigation, route }: Props) {
 
   // Triaje (F11, paso 6): editable en el Detalle de toda especie con requiere_triaje,
   // también en hallazgos de la v1, que no tienen respuestas guardadas.
-  const estadoGuardado: EstadoModelo | null =
-    h.estado_modelo !== null && h.confianza_estado !== null
-      ? { estado: h.estado_modelo, confianza: h.confianza_estado, confiable: true }
-      : null;
+  // D26: la pista guardada se reconstruye con el mismo umbral que en Resultado.
+  const estadoModelo = estadoGuardado(h.estado_modelo, h.confianza_estado);
   const respuestas = h.respuestas_triaje ?? {};
   const decision =
-    identificado && ficha?.requiere_triaje ? decidirNivel(ficha, estadoGuardado, respuestas) : null;
+    identificado && ficha?.requiere_triaje ? decidirNivel(ficha, estadoModelo, respuestas) : null;
 
   async function responder<P extends PreguntaTriaje>(pregunta: P, valor: RespuestasTriaje[P]) {
     if (!ficha) return;
     const nuevas = { ...respuestas, [pregunta]: valor };
-    const nivel = decidirNivel(ficha, estadoGuardado, nuevas).nivel;
+    const nivel = decidirNivel(ficha, estadoModelo, nuevas).nivel;
     const reporte = reporteSegunNivel(nivel, h.reporte);
     // Se muestra de inmediato y luego se guarda.
     setEstado({
@@ -151,7 +150,7 @@ export default function DetalleHallazgoScreen({ navigation, route }: Props) {
           <>
             <View style={styles.ancho}>
               <PreguntasTriaje
-                estado={estadoGuardado}
+                estado={estadoModelo}
                 respuestas={respuestas}
                 alResponder={responder}
               />
