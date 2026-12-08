@@ -6,8 +6,9 @@ export const AVISO_ORIENTATIVO =
 
 export const MENSAJE_NO_IDENTIFICADO = 'No se pudo identificar';
 
+// v2: incluye la red de seguridad de F11 (sin botón ni número, para no empujar a llamar).
 export const PRECAUCION_GENERAL =
-  'Mantén la distancia, no lo toques con las manos y aleja a niños y mascotas.';
+  'Mantén la distancia y no lo toques. Si es un animal marino varado, herido o muerto, avisa a PROFEPA.';
 
 export const MENSAJE_CAMARA_DENEGADA =
   'Sin acceso a tu cámara no puedes tomar fotos de hallazgos. Actívalo en Ajustes o usa "Elegir de galería".';
@@ -109,9 +110,6 @@ export const PISTA_ESTADO = {
 export const ACLARACION_PISTA = 'Pista del modelo, orientativa. Tus respuestas pesan más.';
 
 // Red de seguridad cuando no se identifica el hallazgo (F11, paso 3)
-export const RED_SEGURIDAD =
-  'Si es un animal marino varado, herido o muerto, no te acerques y avisa a PROFEPA.';
-
 // ── v2: reporte (F12) ────────────────────────────────────────────
 export const TITULO_REPORTE = 'Avisar a las autoridades';
 export const ETIQUETA_GUION = 'Lee esto al llamar:';

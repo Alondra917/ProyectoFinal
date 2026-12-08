@@ -43,7 +43,6 @@ import {
   MENSAJE_NO_ES_HALLAZGO,
   MENSAJE_NO_IDENTIFICADO,
   PRECAUCION_GENERAL,
-  RED_SEGURIDAD,
   SUGERENCIA_FOTO,
 } from '../datos/textos';
 
@@ -364,29 +363,9 @@ export default function ResultadoScreen({ navigation, route }: Props) {
               </View>
             )}
 
-            {/* No identificado u "otro": precaución general (según la spec, igual en ambos casos) */}
+            {/* No identificado u "otro": una sola precaución que ya incluye la red de seguridad (F04, F11 paso 3) */}
             {!identificado && (
               <PrecaucionRiesgo nivel="precaucion" lineas={[PRECAUCION_GENERAL]} />
-            )}
-
-            {/* Red de seguridad (F11, paso 3): por si es un animal marino que el modelo no reconoce */}
-            {!identificado && (
-              <>
-                <PrecaucionRiesgo nivel="peligro" lineas={[RED_SEGURIDAD]} />
-                <ReporteAutoridad
-                  compacto
-                  nivel="observar"
-                  datos={{
-                    nombre: 'un animal marino',
-                    decision: null,
-                    respuestas: {},
-                    ubicacion: null,
-                    fecha: fechaHallazgo,
-                  }}
-                  reporte={reporte}
-                  alReportar={alReportar}
-                />
-              </>
             )}
 
             <View style={styles.avisoFila}>
