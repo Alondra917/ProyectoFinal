@@ -8,7 +8,6 @@ export type RespuestasTriaje = {
   se_mueve: RespuestaTriaje;
   heridas_o_redes: RespuestaTriaje; // heridas visibles, redes, anzuelos o plástico enredado
   olor_o_hinchado: RespuestaTriaje; // señales de descomposición
-  personas_cerca: 'si' | 'no'; // hay gente o perros junto al animal
 };
 
 export type PreguntaTriaje = keyof RespuestasTriaje;

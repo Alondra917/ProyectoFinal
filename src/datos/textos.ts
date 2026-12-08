@@ -79,7 +79,6 @@ export const PREGUNTAS_TRIAJE: Record<PreguntaTriaje, string> = {
   se_mueve: '¿Se mueve o respira?',
   heridas_o_redes: '¿Ves heridas, redes, anzuelos o plástico enredado?',
   olor_o_hinchado: '¿Huele mal o se ve hinchado?',
-  personas_cerca: '¿Hay personas o perros cerca de él?',
 };
 
 export const RESPUESTA_SI = 'Sí';
@@ -92,7 +91,7 @@ export const ETIQUETA_NIVEL_ACCION: Record<NivelAccion, string> = {
   emergencia: 'Llama al 911 y aléjate',
 };
 
-export const TEXTO_R1_CETACEO = 'Llama al 911 y aléjate. No lo empujes al mar ni te subas a él.';
+export const TEXTO_R1_CETACEO = 'Parece muerto. Llama al 911 y aléjate; no lo toques ni te subas a él.';
 export const TEXTO_R2_MUERTO = 'Parece muerto. No lo toques; reporta a PROFEPA con tu ubicación.';
 export const TEXTO_R3_HERIDO =
   'Parece herido o enredado. No intentes ayudarlo tú; reporta a PROFEPA con tu ubicación.';
@@ -101,7 +100,6 @@ export const TEXTO_R6_OBSERVAR =
   'Parece estar descansando. Obsérvalo a distancia; si cambia, repórtalo.';
 export const TEXTO_PROVISIONAL =
   'Contesta las preguntas para una recomendación más precisa. Mientras, no te acerques.';
-export const TEXTO_PERSONAS_CERCA = 'Pide a la gente que se aleje y mantén a los perros con correa.';
 
 export const PISTA_ESTADO = {
   vivo: 'Parece vivo',

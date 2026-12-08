@@ -11,7 +11,6 @@ import type {
 } from '../tipos/triaje';
 import {
   TEXTO_DUDA,
-  TEXTO_PERSONAS_CERCA,
   TEXTO_PROVISIONAL,
   TEXTO_R1_CETACEO,
   TEXTO_R2_MUERTO,
@@ -31,10 +30,7 @@ export function decidirNivel(
 ): DecisionTriaje {
   const r = respuestas;
   const completo =
-    r.se_mueve !== undefined &&
-    r.heridas_o_redes !== undefined &&
-    r.olor_o_hinchado !== undefined &&
-    r.personas_cerca !== undefined;
+    r.se_mueve !== undefined && r.heridas_o_redes !== undefined && r.olor_o_hinchado !== undefined;
   const modeloDiceMuerto = estado?.estado === 'muerto' && estado.confiable;
 
   const decidir = (
@@ -43,24 +39,21 @@ export function decidirNivel(
     texto: string,
     conAdvertencia: boolean,
   ): DecisionTriaje => {
-    const textos = [texto];
-    // Personas cerca: se agrega en cualquier nivel salvo "observar".
-    if (r.personas_cerca === 'si' && nivel !== 'observar') textos.push(TEXTO_PERSONAS_CERCA);
     return {
       nivel,
       regla,
-      textos,
+      textos: [texto],
       advertencia: conAdvertencia ? ficha.riesgo_cadaver : null,
       completo,
     };
   };
 
-  // R1: cetáceos, siempre emergencia (vivo varado necesita rescate; muerto puede reventar).
-  if (ficha.grupo === 'cetaceo') return decidir('emergencia', 'R1', TEXTO_R1_CETACEO, true);
-
   // R2: no se mueve y (el modelo dice muerto o hay señales de descomposición).
+  // R1 (D28): si es un cetáceo, sube a emergencia porque el cadáver puede reventar.
   if (r.se_mueve === 'no' && (modeloDiceMuerto || r.olor_o_hinchado === 'si')) {
-    return decidir('reportar', 'R2', TEXTO_R2_MUERTO, true);
+    return ficha.grupo === 'cetaceo'
+      ? decidir('emergencia', 'R1', TEXTO_R1_CETACEO, true)
+      : decidir('reportar', 'R2', TEXTO_R2_MUERTO, true);
   }
 
   // R3: heridas, redes o anzuelos.

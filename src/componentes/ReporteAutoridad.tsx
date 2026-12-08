@@ -40,7 +40,7 @@ export default function ReporteAutoridad({
   compacto = false,
   discreto = false,
 }: Props) {
-  const { principal, secundarias } = autoridadesPorNivel(nivel, datos.respuestas);
+  const { principal, secundarias } = autoridadesPorNivel(nivel);
   const autoridadPrincipal = obtenerAutoridad(principal);
   const otras = secundarias.map(obtenerAutoridad).filter((a): a is Autoridad => a !== null);
   const reportado = reporte === 'llamada_iniciada' || reporte === 'compartido';

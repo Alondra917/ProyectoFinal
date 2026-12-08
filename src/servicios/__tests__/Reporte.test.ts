@@ -12,18 +12,18 @@ const decision = (regla: DecisionTriaje['regla']): DecisionTriaje => ({
 const base = {
   nombre: 'un lobo marino californiano',
   decision: decision('R2'),
-  respuestas: { se_mueve: 'no', personas_cerca: 'si' } as const,
+  respuestas: { se_mueve: 'no' } as const,
   ubicacion: { latitud: 31.8667123, longitud: -116.5964456 },
   fecha: new Date(2026, 11, 4, 10, 30),
 };
 
 describe('Reporte (F12)', () => {
-  test('el guion incluye especie, estado, coordenadas y personas', () => {
+  test('el guion incluye especie, estado y coordenadas', () => {
     const g = armarGuion(base);
     expect(g).toContain('Encontré un lobo marino californiano que');
     expect(g).toContain('parece muerto');
     expect(g).toContain('31.86671, -116.59645');
-    expect(g).toContain('Hay personas cerca.');
+    expect(g).not.toContain('personas');
   });
 
   test('sin ubicación lo dice y el texto compartido no trae mapa', () => {
@@ -40,14 +40,14 @@ describe('Reporte (F12)', () => {
   test('describe el estado según la regla y las respuestas', () => {
     expect(describirEstado(decision('R3'), {})).toBe('parece herido o enredado');
     expect(describirEstado(decision('R6'), { se_mueve: 'si' })).toBe('está vivo y se mueve');
+    expect(describirEstado(decision('R1'), { se_mueve: 'no' })).toBe('parece muerto');
     expect(describirEstado(null, {})).toBe('no sé si está vivo');
   });
 
   test('autoridades por nivel', () => {
-    expect(autoridadesPorNivel('emergencia', {})).toEqual({ principal: 'emergencias_911', secundarias: ['profepa'] });
-    expect(autoridadesPorNivel('reportar', { personas_cerca: 'no' }).secundarias).toEqual([]);
-    expect(autoridadesPorNivel('reportar', { personas_cerca: 'si' }).secundarias).toEqual(['emergencias_911']);
-    expect(autoridadesPorNivel('observar', {}).principal).toBe('profepa');
+    expect(autoridadesPorNivel('emergencia')).toEqual({ principal: 'emergencias_911', secundarias: ['profepa'] });
+    expect(autoridadesPorNivel('reportar')).toEqual({ principal: 'profepa', secundarias: [] });
+    expect(autoridadesPorNivel('observar').principal).toBe('profepa');
   });
 });
 

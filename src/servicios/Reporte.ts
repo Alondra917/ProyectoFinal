@@ -18,7 +18,7 @@ export function describirEstado(
   decision: DecisionTriaje | null,
   respuestas: Partial<RespuestasTriaje>,
 ): string {
-  if (decision?.regla === 'R2') return 'parece muerto';
+  if (decision?.regla === 'R1' || decision?.regla === 'R2') return 'parece muerto';
   if (decision?.regla === 'R3') return 'parece herido o enredado';
   if (respuestas.se_mueve === 'si') return 'está vivo y se mueve';
   if (respuestas.se_mueve === 'no') return 'no se mueve';
@@ -40,17 +40,10 @@ function fechaHora(fecha: Date): string {
 }
 
 export function armarGuion(d: DatosReporte): string {
-  const personas =
-    d.respuestas.personas_cerca === 'si'
-      ? 'Hay personas cerca.'
-      : d.respuestas.personas_cerca === 'no'
-        ? 'No hay personas cerca.'
-        : '';
   return [
     `Encontré ${d.nombre} que ${describirEstado(d.decision, d.respuestas)}`,
     `en ${textoUbicacion(d.ubicacion)},`,
     `el ${fechaHora(d.fecha)}.`,
-    personas,
   ]
     .filter(Boolean)
     .join(' ');
@@ -64,17 +57,8 @@ export function textoCompartir(d: DatosReporte): string {
 }
 
 // Qué autoridades mostrar y cuál es la principal, según el nivel (F12, paso 1).
-export function autoridadesPorNivel(
-  nivel: NivelAccion,
-  respuestas: Partial<RespuestasTriaje>,
-): { principal: string; secundarias: string[] } {
+export function autoridadesPorNivel(nivel: NivelAccion): { principal: string; secundarias: string[] } {
   if (nivel === 'emergencia') return { principal: ID_EMERGENCIAS, secundarias: [ID_PROFEPA] };
-  if (nivel === 'reportar') {
-    return {
-      principal: ID_PROFEPA,
-      secundarias: respuestas.personas_cerca === 'si' ? [ID_EMERGENCIAS] : [],
-    };
-  }
   return { principal: ID_PROFEPA, secundarias: [] };
 }
 

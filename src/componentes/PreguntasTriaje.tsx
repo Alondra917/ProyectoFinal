@@ -19,7 +19,7 @@ type Props = {
   alResponder: <P extends PreguntaTriaje>(pregunta: P, valor: RespuestasTriaje[P]) => void;
 };
 
-const ORDEN: PreguntaTriaje[] = ['se_mueve', 'heridas_o_redes', 'olor_o_hinchado', 'personas_cerca'];
+const ORDEN: PreguntaTriaje[] = ['se_mueve', 'heridas_o_redes', 'olor_o_hinchado'];
 
 // Preguntas del triaje (F11). La pista del modelo de estado se muestra solo si existe.
 export default function PreguntasTriaje({ estado, respuestas, alResponder }: Props) {
@@ -37,10 +37,7 @@ export default function PreguntasTriaje({ estado, respuestas, alResponder }: Pro
       )}
 
       {ORDEN.map((pregunta) => {
-        const opciones =
-          pregunta === 'personas_cerca'
-            ? ([['si', RESPUESTA_SI], ['no', RESPUESTA_NO]] as const)
-            : ([['si', RESPUESTA_SI], ['no', RESPUESTA_NO], ['no_se', RESPUESTA_NO_SE]] as const);
+        const opciones = [['si', RESPUESTA_SI], ['no', RESPUESTA_NO], ['no_se', RESPUESTA_NO_SE]] as const;
         return (
           <View key={pregunta} style={styles.pregunta}>
             <Text style={styles.preguntaTexto}>{PREGUNTAS_TRIAJE[pregunta]}</Text>
