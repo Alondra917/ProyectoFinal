@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { colores } from '../tema/tema';
+import FotoCompleta from './FotoCompleta';
 
-export default function ImagenHallazgo({ uri, tamano }: { uri: string; tamano: number }) {
+type Props = {
+  uri: string;
+  tamano: number;
+  completa?: boolean; // true: sin recortar (Detalle); false: miniatura recortada (Historial)
+};
+
+export default function ImagenHallazgo({ uri, tamano, completa = false }: Props) {
   const [fallo, setFallo] = useState(false);
   const medida = { width: tamano, height: tamano, borderRadius: tamano > 100 ? 24 : 12 };
 
@@ -14,6 +21,7 @@ export default function ImagenHallazgo({ uri, tamano }: { uri: string; tamano: n
       </View>
     );
   }
+  if (completa) return <FotoCompleta uri={uri} style={medida} onError={() => setFallo(true)} />;
   return <Image source={{ uri }} style={medida} onError={() => setFallo(true)} />;
 }
 

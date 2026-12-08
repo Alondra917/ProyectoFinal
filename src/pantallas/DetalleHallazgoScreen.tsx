@@ -141,7 +141,7 @@ export default function DetalleHallazgoScreen({ navigation, route }: Props) {
   return (
     <FondoDegradado>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <ImagenHallazgo uri={h.foto} tamano={300} />
+        <ImagenHallazgo uri={h.foto} tamano={300} completa />
         <Text style={styles.titulo}>{tituloHallazgo(h)}</Text>
         <Text style={styles.meta}>{fechaLegible(h.fecha)}</Text>
         <Text style={styles.meta}>{ubicacion}</Text>

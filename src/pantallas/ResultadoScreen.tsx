@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -29,6 +28,7 @@ import type { Coordenadas } from '../servicios/Ubicacion';
 import type { EstadoModelo, PreguntaTriaje, RespuestasTriaje } from '../tipos/triaje';
 import type { EstadoReporte } from '../tipos/hallazgo';
 import FichaCurada from '../componentes/FichaCurada';
+import FotoCompleta from '../componentes/FotoCompleta';
 import FondoDegradado from '../componentes/FondoDegradado';
 import PrecaucionRiesgo from '../componentes/PrecaucionRiesgo';
 import PreguntasTriaje from '../componentes/PreguntasTriaje';
@@ -53,7 +53,7 @@ type Estado =
   | { tipo: 'listo'; resultado: Resultado; estadoModelo: EstadoModelo | null }
   | { tipo: 'error'; mensaje: string };
 
-const FOTO_ALTO = 300;
+const FOTO_ALTO = 340;
 
 export default function ResultadoScreen({ navigation, route }: Props) {
   const { uri } = route.params;
@@ -253,7 +253,7 @@ export default function ResultadoScreen({ navigation, route }: Props) {
       <ScrollView contentContainerStyle={styles.contenido} showsVerticalScrollIndicator={false}>
         {/* Hero */}
         <View style={styles.heroContenedor}>
-          <Image source={{ uri }} style={styles.foto} resizeMode="cover" />
+          <FotoCompleta uri={uri} style={styles.foto} />
           <LinearGradient
             colors={['transparent', colores.fondoAbajo]}
             style={styles.fadeInferior}
