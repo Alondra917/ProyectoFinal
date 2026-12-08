@@ -1,0 +1,21 @@
+{
+ "variante": "f32",
+ "tamano_mb": 9.21,
+ "clases": [
+  "muerto",
+  "vivo"
+ ],
+ "temperatura": 0.808,
+ "umbral_sugerido": 0.9,
+ "ece_prueba_antes": 0.0423,
+ "ece_prueba_despues": 0.0335,
+ "exactitud_prueba": 0.969,
+ "recall_muerto_prueba": 0.9833,
+ "precision_muerto_prueba": 0.9516,
+ "recall_muerto_por_especie": {
+  "delfín común": 1.0,
+  "ballena gris": 1.0,
+  "tonina": 1.0,
+  "lobo marino": 0.9375
+ }
+}

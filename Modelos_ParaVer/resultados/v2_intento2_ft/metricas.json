@@ -1,0 +1,46 @@
+{
+ "variante": "f32",
+ "tamano_mb": 9.22,
+ "clases": [
+  "ballena_gris",
+  "botella_plastico",
+  "cangrejo_rayado",
+  "colilla",
+  "delfin",
+  "erizo_morado",
+  "lobo_marino",
+  "otro",
+  "raya"
+ ],
+ "temperatura": 1.269,
+ "ece_prueba_antes": 0.0523,
+ "ece_prueba_despues": 0.0462,
+ "exactitud_prueba": 0.8077,
+ "recall_prueba": {
+  "ballena_gris": 0.8,
+  "botella_plastico": 0.8333,
+  "cangrejo_rayado": 0.9,
+  "colilla": 0.8333,
+  "delfin": 0.7667,
+  "erizo_morado": 0.9,
+  "lobo_marino": 0.6667,
+  "otro": 0.8043,
+  "raya": 0.7667
+ },
+ "fine_tuning": true,
+ "umbral_app": 0.6,
+ "seguridad_triaje_prueba": {
+  "ballena_gris": {
+   "todas": 1.0,
+   "muertos": 1.0
+  },
+  "delfin": {
+   "todas": 0.9667,
+   "muertos": 1.0
+  },
+  "lobo_marino": {
+   "todas": 0.9667,
+   "muertos": 0.8571
+  }
+ }
+}
