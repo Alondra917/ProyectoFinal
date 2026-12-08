@@ -197,7 +197,9 @@ def descargar(carpeta, clase, corto, anotacion, maximo):
     prefijo = f'{corto}_{etiqueta}'
     os.makedirs(carpeta, exist_ok=True)
     n = len(glob.glob(f'{carpeta}/{prefijo}_*.jpg'))
-    vistos = ids_en(carpeta)
+    # Tampoco se vuelven a bajar las fotos que se quitaron a mano en la revisión (carpeta _descartadas junto a esta).
+    descartadas = os.path.join(os.path.dirname(carpeta), '_descartadas')
+    vistos = ids_en(carpeta) | (ids_en(descartadas) if os.path.isdir(descartadas) else set())
 
     base = {**FILTROS_V2, 'taxon_id': tid, 'order_by': 'id', 'order': 'asc', 'per_page': 100}
     if anotacion in (MUERTO, VIVO):
