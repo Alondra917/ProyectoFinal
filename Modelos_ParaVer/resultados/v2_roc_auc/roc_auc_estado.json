@@ -1,0 +1,15 @@
+{
+ "auc_muerto": 0.9872,
+ "por_especie": {
+  "delfín común": 1.0,
+  "ballena gris": 1.0,
+  "tonina": 1.0,
+  "lobo marino": 0.9449
+ },
+ "umbral_app_0.7": {
+  "VP": 55,
+  "FN": 5,
+  "FP": 2,
+  "VN": 67
+ }
+}

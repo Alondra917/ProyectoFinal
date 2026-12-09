@@ -3,16 +3,16 @@
     "clase": "botella_plastico",
     "nombre_visible": "Botella de plástico",
     "nivel_riesgo": "seguro",
-    "descripcion": "Envase plástico desechado. Puede tardar siglos en degradarse y se fragmenta en microplásticos que dañan a la fauna marina.",
+    "descripcion": "Envase plástico desechado. Gran parte del plástico en el mar se rompe en pedazos diminutos (microplásticos) que los animales confunden con comida.",
     "precaucion": [
       "Recógela con guantes o una bolsa y deposítala en un contenedor de reciclaje.",
       "Revisa que no contenga líquidos desconocidos ni objetos punzantes."
     ],
     "si_hay_problema": "Si contiene un líquido desconocido o está entre otros residuos peligrosos, no la abras ni la huelas. Avisa a las autoridades locales.",
     "fuente": {
-      "nombre": "NOAA Marine Debris Program",
-      "url": null,
-      "consultado": null
+      "nombre": "NOAA National Ocean Service, A Guide to Plastic in the Ocean",
+      "url": "https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html",
+      "consultado": "2026-12-07"
     },
     "grupo": "basura",
     "requiere_triaje": false,
@@ -24,16 +24,16 @@
     "clase": "colilla",
     "nombre_visible": "Colilla de cigarro",
     "nivel_riesgo": "precaucion",
-    "descripcion": "Su filtro es de plástico (acetato de celulosa) y retiene sustancias tóxicas del tabaco que se liberan al agua y al suelo.",
+    "descripcion": "Es la basura más común en el mar. Su filtro es de acetato de celulosa, un material parecido al plástico que tarda mucho en degradarse.",
     "precaucion": [
       "No la toques con las manos descubiertas.",
       "Recógela con guantes o pinzas y tírala en la basura, no en el reciclaje."
     ],
     "si_hay_problema": "Si hay jeringas, vidrios u otros objetos punzantes entre las colillas, no los toques. Avisa a las autoridades locales.",
     "fuente": {
-      "nombre": "NOAA Marine Debris Program",
-      "url": null,
-      "consultado": null
+      "nombre": "NOAA National Ocean Service, What is the most commonly found ocean litter?",
+      "url": "https://oceanservice.noaa.gov/facts/most-common-ocean-litter.html",
+      "consultado": "2026-12-07"
     },
     "grupo": "basura",
     "requiere_triaje": false,
@@ -45,16 +45,16 @@
     "clase": "erizo_morado",
     "nombre_visible": "Erizo morado",
     "nivel_riesgo": "precaucion",
-    "descripcion": "Erizo de mar de espinas púrpuras que vive en rocas y pozas de marea de la costa del Pacífico.",
+    "descripcion": "Erizo de mar de espinas púrpuras que vive pegado a las rocas en la zona intermareal, desde Alaska hasta Baja California.",
     "precaucion": [
       "No lo pises ni lo toques: las espinas pueden clavarse y romperse en la piel.",
       "Obsérvalo sin sacarlo del agua ni moverlo de su lugar."
     ],
     "si_hay_problema": "Si te clavas una espina, lava la zona y acude a atención médica si hay dolor intenso, hinchazón o la espina queda dentro.",
     "fuente": {
-      "nombre": "Pendiente: guía académica local (UABC o CICESE) o guía de pozas de marea",
-      "url": null,
-      "consultado": null
+      "nombre": "Aquarium of the Pacific, Purple Sea Urchin",
+      "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/purple_sea_urchin",
+      "consultado": "2026-12-07"
     },
     "grupo": "invertebrado",
     "requiere_triaje": false,
@@ -66,17 +66,17 @@
     "clase": "lobo_marino",
     "nombre_visible": "Lobo marino californiano",
     "nivel_riesgo": "precaucion",
-    "descripcion": "Mamífero marino que descansa en playas y rocas, a menudo para regular su temperatura. Es una especie protegida en México.",
+    "descripcion": "Mamífero marino que vive en aguas costeras y descansa en playas y rocas. Es una especie protegida.",
     "precaucion": [
-      "Mantén una distancia segura. Si el animal te mira fijamente, se mueve o vocaliza, estás demasiado cerca.",
-      "No lo toques, no lo alimentes y no lo devuelvas al mar.",
+      "Mantén una distancia de al menos 45 metros. Si el animal te mira fijamente, se mueve o vocaliza, estás demasiado cerca.",
+      "No lo toques, no lo alimentes (es dañino e ilegal) y no lo devuelvas al mar.",
       "Mantén a los perros lejos y con correa."
     ],
     "si_hay_problema": "Si parece herido, enredado o enfermo, avisa a PROFEPA o Protección Civil con tu ubicación. No intentes ayudarlo tú.",
     "fuente": {
-      "nombre": "PROFEPA / CONANP",
-      "url": null,
-      "consultado": null
+      "nombre": "NOAA Fisheries, California Sea Lion",
+      "url": "https://www.fisheries.noaa.gov/species/california-sea-lion",
+      "consultado": "2026-12-07"
     },
     "grupo": "pinnipedo",
     "requiere_triaje": true,
@@ -94,14 +94,14 @@
     "descripcion": "Cangrejo pequeño de patas rayadas que vive en rocas y pozas de marea de la costa del Pacífico.",
     "precaucion": [
       "Obsérvalo sin perseguirlo y no lo saques de su poza.",
-      "Si lo agarras puede pellizcar; es mejor no tocarlo.",
+      "Es mejor no agarrarlo: obsérvalo sin tocarlo.",
       "Camina con cuidado entre las rocas para no aplastarlo."
     ],
     "si_hay_problema": null,
     "fuente": {
-      "nombre": "Pendiente: guía académica local (UABC o CICESE) o guía de pozas de marea",
-      "url": null,
-      "consultado": null
+      "nombre": "National Park Service (Channel Islands), Striped Shore Crab",
+      "url": "https://www.nps.gov/places/striped-shore-crab.htm",
+      "consultado": "2026-12-07"
     },
     "grupo": "invertebrado",
     "requiere_triaje": false,
@@ -116,14 +116,14 @@
     "descripcion": "Ballena de hasta unos 15 metros que cada invierno migra frente a la costa de Baja California rumbo a las lagunas de Baja California Sur. Es una especie protegida en México.",
     "precaucion": [
       "No te acerques ni la toques, esté viva o muerta.",
-      "No intentes regresarla al mar: puede lastimarte y lastimarse.",
+      "No intentes moverla ni regresarla al mar: puede lastimarte y lastimarse.",
       "Aleja a otras personas y a los perros."
     ],
     "si_hay_problema": "Llama al 911 y reporta a PROFEPA con tu ubicación. Espera a las autoridades a distancia.",
     "fuente": {
-      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
-      "url": null,
-      "consultado": null
+      "nombre": "SEMARNAT, Protocolo de atención para varamiento de mamíferos marinos (Diario Oficial de la Federación, 17 de junio de 2014)",
+      "url": "https://faolex.fao.org/docs/pdf/mex134601.pdf",
+      "consultado": "2026-12-07"
     },
     "grupo": "cetaceo",
     "requiere_triaje": true,
@@ -140,15 +140,15 @@
     "nivel_riesgo": "peligro",
     "descripcion": "Mamífero marino. En la costa de Baja California los más comunes son el delfín común y la tonina (delfín nariz de botella). Todos los mamíferos marinos están protegidos en México.",
     "precaucion": [
-      "No lo toques ni intentes regresarlo al mar.",
+      "No lo toques, no lo muevas ni intentes regresarlo al mar.",
       "Si está vivo, no le eches agua en el espiráculo (el orificio de la cabeza por donde respira).",
       "Aleja a otras personas y a los perros."
     ],
     "si_hay_problema": "Llama al 911 y reporta a PROFEPA con tu ubicación. Un delfín varado vivo necesita ayuda de especialistas lo antes posible.",
     "fuente": {
-      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
-      "url": null,
-      "consultado": null
+      "nombre": "SEMARNAT, Protocolo de atención para varamiento de mamíferos marinos (Diario Oficial de la Federación, 17 de junio de 2014)",
+      "url": "https://faolex.fao.org/docs/pdf/mex134601.pdf",
+      "consultado": "2026-12-07"
     },
     "grupo": "cetaceo",
     "requiere_triaje": true,
@@ -170,9 +170,9 @@
     ],
     "si_hay_problema": "Si te pica, sal del agua, sumerge la zona en agua lo más caliente que aguantes sin quemarte y busca atención médica. Si hay sangrado abundante o reacción fuerte, llama al 911.",
     "fuente": {
-      "nombre": "Pendiente: guía oficial (PROFEPA / SEMARNAT) o guía académica (UABC, CICESE)",
-      "url": null,
-      "consultado": null
+      "nombre": "California State Parks, Sting Rays at California State Beaches",
+      "url": "https://parks.ca.gov/?page_id=31495",
+      "consultado": "2026-12-07"
     },
     "grupo": "pez",
     "requiere_triaje": false,

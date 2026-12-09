@@ -1,0 +1,16 @@
+{
+ "por_clase": {
+  "ballena_gris": 0.9792,
+  "botella_plastico": 0.9943,
+  "cangrejo_rayado": 0.9951,
+  "colilla": 0.9974,
+  "delfin": 0.9707,
+  "erizo_morado": 0.9969,
+  "lobo_marino": 0.9611,
+  "otro": 0.9436,
+  "raya": 0.9564
+ },
+ "auc_macro": 0.9773,
+ "auc_micro": 0.9796,
+ "auc_especie_protegida": 0.9844
+}
